@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PhotoPrint Calc | Wise Impressions Photography</title>
+
+  <!-- PWA & Mobile Install Metadata -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="300 DPI fine-art print dimension, pixel resolution, and Nikon Z7 II / Epson ET-8550 print calculator.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PhotoPrint Calc">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="./icon-192.png" alt="Wise Impressions PhotoPrint Calc" width="38" height="38">
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">PhotoPrint Calc</h1>
+          <p class="brand-sub">Wise Impressions &bull; Print &amp; Pixel Studio</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="installBtn" class="btn-pill gold" type="button" hidden title="Install as an App">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Install</span>
+        </button>
+
+        <button id="unitToggleBtn" class="btn-pill" type="button" title="Toggle Inches / Centimeters">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/>
+            <path d="m14.5 12.5 2-2"/>
+            <path d="m11.5 9.5 2-2"/>
+            <path d="m8.5 6.5 2-2"/>
+            <path d="m17.5 15.5 2-2"/>
+          </svg>
+          <span id="unitToggleText">in</span>
+        </button>
+
+        <button id="openGuideBtn" class="btn-pill btn-icon" type="button" aria-label="Print & Install Guide" title="Print & Install Guide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Install Prompt Banner -->
+    <div id="installBanner" class="install-banner" role="region" aria-label="Install App">
+      <div class="install-banner-copy">
+        <strong>Install PhotoPrint Calc</strong> on your PC or Phone for offline darkroom &amp; studio use.
+      </div>
+      <div class="install-banner-actions">
+        <button id="bannerInstallBtn" class="btn-pill gold" type="button">Install App</button>
+        <button id="dismissBannerBtn" class="btn-pill" type="button" aria-label="Dismiss">Later</button>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-bar-wrap">
+      <div class="tab-bar" role="tablist">
+        <button id="tabInchesToPixels" class="tab-btn active" role="tab" aria-selected="true" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18"/>
+            <path d="M9 21V9"/>
+          </svg>
+          <span>Print &rarr; Pixels</span>
+        </button>
+        <button id="tabResolutionToPrint" class="tab-btn" role="tab" aria-selected="false" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>Pixels &rarr; Max Print</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: PRINT SIZE TO PIXELS -->
+    <section id="sectionInchesToPixels" class="panel active">
+      <div class="calc-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <line x1="8" y1="6" x2="16" y2="6"/>
+                <line x1="8" y1="10" x2="16" y2="10"/>
+              </svg>
+              Dimension &amp; DPI Inputs
+            </h2>
+            <span id="baseDpiBadge" class="badge">300 DPI</span>
+          </div>
+
+          <span class="section-label">Standard &amp; Gallery Presets</span>
+          <div id="printPresetGrid" class="preset-grid">
+            <button type="button" class="preset-btn" data-w="5" data-h="7">5 &times; 7<span class="sub">Portrait</span></button>
+            <button type="button" class="preset-btn" data-w="8" data-h="10">8 &times; 10<span class="sub">Classic</span></button>
+            <button type="button" class="preset-btn" data-w="11" data-h="14">11 &times; 14<span class="sub">Gallery</span></button>
+            <button type="button" class="preset-btn" data-w="12" data-h="18">12 &times; 18<span class="sub">2:3 Full</span></button>
+            <button type="button" class="preset-btn" data-w="13" data-h="19">13 &times; 19<span class="sub">ET-8550</span></button>
+            <button type="button" class="preset-btn" data-w="16" data-h="20">16 &times; 20<span class="sub">Gallery</span></button>
+            <button type="button" class="preset-btn" data-w="20" data-h="30">20 &times; 30<span class="sub">Lumaprints</span></button>
+            <button type="button" class="preset-btn" data-w="24" data-h="36">24 &times; 36<span class="sub">Statement</span></button>
+          </div>
+
+          <div class="dim-row">
+            <div class="field">
+              <label for="printWidth">Print Width</label>
+              <div class="input-wrap">
+                <input id="printWidth" class="input-box" type="number" inputmode="decimal" step="0.1" min="0.1" value="13">
+                <span class="input-unit unit-label">in</span>
+              </div>
+            </div>
+
+            <button id="swapPrintBtn" class="swap-btn" type="button" title="Swap Width &amp; Height" aria-label="Swap Width and Height">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"/>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                <polyline points="7 23 3 19 7 15"/>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+              </svg>
+            </button>
+
+            <div class="field">
+              <label for="printHeight">Print Height</label>
+              <div class="input-wrap">
+                <input id="printHeight" class="input-box" type="number" inputmode="decimal" step="0.1" min="0.1" value="19">
+                <span class="input-unit unit-label">in</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="section-label">Target Print Resolution (DPI / PPI)</span>
+          <div id="dpiPillRow" class="dpi-row">
+            <button type="button" class="dpi-pill" data-dpi="150">150 DPI</button>
+            <button type="button" class="dpi-pill" data-dpi="240">240 DPI</button>
+            <button type="button" class="dpi-pill active" data-dpi="300">300 DPI</button>
+            <button type="button" class="dpi-pill" data-dpi="360">360 DPI</button>
+          </div>
+
+          <div class="sub-controls">
+            <div class="field">
+              <label for="customDpi">Custom DPI</label>
+              <div class="input-wrap">
+                <input id="customDpi" class="input-box" type="number" inputmode="numeric" step="10" min="36" max="1440" value="300">
+                <span class="input-unit">dpi</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="borderInput">Added Border (each side)</label>
+              <div class="input-wrap">
+                <input id="borderInput" class="input-box" type="number" inputmode="decimal" step="0.125" min="0" value="0">
+                <span class="input-unit unit-label">in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card gold-frame">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              Required Export Size
+            </h2>
+            <span id="orientationBadge" class="badge">Portrait</span>
+          </div>
+
+          <div class="result-hero">
+            <div class="result-kicker">Exact Pixel Dimensions</div>
+            <div id="pixelResultMain" class="result-main">3,900 &times; 5,700 px</div>
+            <div id="pixelResultSub" class="result-sub">13 &times; 19 in @ 300 DPI</div>
+            <div class="copy-row">
+              <button id="copyDimsSpaceBtn" class="btn-copy" type="button">Copy 3900 &times; 5700</button>
+              <button id="copyDimsXBtn" class="btn-copy" type="button">Copy 3900x5700</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">Megapixels</div>
+              <div id="metricMp" class="metric-value">22.23 MP</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Aspect Ratio</div>
+              <div id="metricRatio" class="metric-value">13:19 (1:1.46)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Est. 8-bit TIFF</div>
+              <div id="metricTiff" class="metric-value">63.6 MB</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Est. Print JPEG</div>
+              <div id="metricJpeg" class="metric-value">~11.1 MB</div>
+            </div>
+          </div>
+
+          <div class="preview-stage">
+            <div id="previewMat" class="preview-mat" style="width: 82px; height: 120px;">
+              <div id="previewLabel" class="preview-label">13 &times; 19 in</div>
+            </div>
+          </div>
+
+          <div id="z7Callout" class="status-callout ok">
+            <span>Checking against Nikon Z7 II (8256 &times; 5504)...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RESOLUTION TO MAX PRINT -->
+    <section id="sectionResolutionToPrint" class="panel">
+      <div class="calc-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              Image Pixel Dimensions
+            </h2>
+            <span id="sourceMpBadge" class="badge">45.4 MP</span>
+          </div>
+
+          <span class="section-label">Camera &amp; Crop Presets</span>
+          <div id="resPresetGrid" class="preset-grid">
+            <button type="button" class="preset-btn active" data-pw="8256" data-ph="5504">Nikon Z7 II<span class="sub">8256&times;5504</span></button>
+            <button type="button" class="preset-btn" data-pw="5408" data-ph="3600">Z7 II DX<span class="sub">5408&times;3600</span></button>
+            <button type="button" class="preset-btn" data-pw="6000" data-ph="4000">24 MP FX<span class="sub">6000&times;4000</span></button>
+            <button type="button" class="preset-btn" data-pw="3840" data-ph="2160">4K Frame<span class="sub">3840&times;2160</span></button>
+          </div>
+
+          <div class="dim-row">
+            <div class="field">
+              <label for="pxWidth">Pixel Width</label>
+              <div class="input-wrap">
+                <input id="pxWidth" class="input-box" type="number" inputmode="numeric" step="1" min="1" value="8256">
+                <span class="input-unit">px</span>
+              </div>
+            </div>
+
+            <button id="swapPxBtn" class="swap-btn" type="button" title="Swap Pixel Width &amp; Height" aria-label="Swap Pixel Width and Height">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"/>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                <polyline points="7 23 3 19 7 15"/>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+              </svg>
+            </button>
+
+            <div class="field">
+              <label for="pxHeight">Pixel Height</label>
+              <div class="input-wrap">
+                <input id="pxHeight" class="input-box" type="number" inputmode="numeric" step="1" min="1" value="5504">
+                <span class="input-unit">px</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">Total Pixels</div>
+              <div id="pxTotalMetric" class="metric-value">45.44 MP</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Native Aspect</div>
+              <div id="pxRatioMetric" class="metric-value">3:2 (1.50:1)</div>
+            </div>
+          </div>
+
+          <span class="section-label">Standard Frame Aspect Fit (No Upscale @ 300 DPI)</span>
+          <div id="frameFitList" class="fit-list"></div>
+        </div>
+
+        <div class="card gold-frame">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V2h12v7"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Maximum Print Sizes
+            </h2>
+            <span id="pxOrientBadge" class="badge">Landscape</span>
+          </div>
+
+          <div id="tierList" class="tier-list"></div>
+
+          <div id="pxAdviceCallout" class="status-callout ok">
+            <span>Ready for gallery exhibition printing.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <strong>Wise Impressions Photography</strong> &bull; Offline-ready PWA &bull; Local calculations only
+  </footer>
+
+  <!-- Print & Install Guide Modal -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="guideTitle">Print DPI &amp; Install Guide</h3>
+        <button id="closeGuideBtn" class="btn-pill btn-icon" type="button" aria-label="Close guide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="guide-block">
+        <h4>Install on Windows PC, Android, or iPhone</h4>
+        <ul>
+          <li><strong>Windows (Edge / Chrome):</strong> Click the <em>Install</em> button in the header (or the install icon in the address bar) to pin PhotoPrint Calc as a standalone desktop app.</li>
+          <li><strong>Android (Chrome):</strong> Tap <em>Install</em> in the banner or open browser menu &rarr; <em>Install app</em> / <em>Add to Home screen</em>.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> button &rarr; <em>Add to Home Screen</em>. Works offline once opened.</li>
+        </ul>
+      </div>
+
+      <div class="guide-block">
+        <h4>Wise Impressions Print Workflow Reference</h4>
+        <ul>
+          <li><strong>360 DPI (Epson ET-8550 Native):</strong> Matches Epson's native driver input when printing through Qimage or Lightroom without driver resampling.</li>
+          <li><strong>300 DPI (Gallery Standard):</strong> Benchmark for close-up inspection on Red River Polar Matte / Polar Gloss Metallic and Lumaprints archival papers.</li>
+          <li><strong>240 DPI (Large Fine Art):</strong> Clean, crisp detail at 16&times;20 through 24&times;36 without aggressive upscaling.</li>
+          <li><strong>150–180 DPI (Wall / Viewing Distance):</strong> Ideal for statement prints viewed from 3+ feet away.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
