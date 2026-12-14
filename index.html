@@ -85,6 +85,17 @@
       </div>
     </div>
 
+    <!-- Update Ready Banner -->
+    <div id="updateBanner" class="install-banner" role="region" aria-label="App Update Available">
+      <div class="install-banner-copy">
+        <strong>Update Ready:</strong> A newer version of PhotoPrint Calc has been downloaded.
+      </div>
+      <div class="install-banner-actions">
+        <button id="reloadUpdateBtn" class="btn-pill gold" type="button">Reload Now</button>
+        <button id="dismissUpdateBtn" class="btn-pill" type="button" aria-label="Dismiss update">Later</button>
+      </div>
+    </div>
+
     <!-- Tab Navigation -->
     <div class="tab-bar-wrap">
       <div class="tab-bar" role="tablist">
@@ -332,7 +343,7 @@
   </main>
 
   <footer class="app-footer">
-    <strong>Wise Impressions Photography</strong> &bull; Offline-ready PWA &bull; Local calculations only
+    <strong>Wise Impressions Photography</strong> &bull; v1.4 &bull; Offline-ready PWA
   </footer>
 
   <!-- DPI & Viewing Distance Table Modal -->
@@ -524,6 +535,14 @@
           <li><strong>240 DPI (Large Fine Art):</strong> Clean, crisp detail at 16&times;20 through 24&times;36 without aggressive upscaling.</li>
           <li><strong>150&ndash;180 DPI (Wall / Viewing Distance):</strong> Ideal for statement prints viewed from 3+ feet away.</li>
         </ul>
+      </div>
+
+      <div class="update-box">
+        <div>
+          <h4>App Version &amp; Updates</h4>
+          <p id="updateStatusText">Installed version: <strong>v1.4</strong> &bull; Updates automatically online.</p>
+        </div>
+        <button id="checkUpdateBtn" class="btn-pill gold" type="button">Check for Update</button>
       </div>
     </div>
   </div>

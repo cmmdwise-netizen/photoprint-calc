@@ -38,6 +38,9 @@
   };
 
   let deferredInstallPrompt = null;
+  let swRegistration = null;
+  let waitingWorker = null;
+  let refreshing = false;
   let toastTimer = null;
 
   // DOM helpers
@@ -534,6 +537,61 @@
       saveState();
     });
 
+    $('reloadUpdateBtn').addEventListener('click', () => {
+      if (waitingWorker) {
+        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      } else {
+        window.location.reload();
+      }
+    });
+
+    $('dismissUpdateBtn').addEventListener('click', () => {
+      $('updateBanner').classList.remove('visible');
+    });
+
+    $('checkUpdateBtn').addEventListener('click', async () => {
+      const statusEl = $('updateStatusText');
+      const btn = $('checkUpdateBtn');
+
+      if (!navigator.onLine) {
+        statusEl.textContent = 'Offline — connect to internet to check for updates.';
+        showToast('Offline — cannot check updates');
+        return;
+      }
+
+      if (!swRegistration) {
+        statusEl.textContent = 'Service Worker inactive in this browser session.';
+        showToast('No active Service Worker');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+      statusEl.textContent = 'Checking GitHub Pages for a newer version...';
+
+      try {
+        await swRegistration.update();
+        if (swRegistration.waiting) {
+          waitingWorker = swRegistration.waiting;
+          $('updateBanner').classList.add('visible');
+          statusEl.innerHTML = '<strong>Update ready!</strong> Tap <em>Reload Now</em> at the top (or reopen the app).';
+          showToast('Update ready to reload!');
+        } else if (swRegistration.installing) {
+          statusEl.textContent = 'Downloading update in background...';
+          showToast('Downloading update...');
+        } else {
+          statusEl.innerHTML = 'You are on the latest version (<strong>v1.4</strong>).';
+          showToast('App is up to date (v1.4)');
+        }
+      } catch (_) {
+        statusEl.textContent = 'Could not reach update server. Try again shortly.';
+        showToast('Update check failed');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Check for Update';
+      }
+    });
+
     if (isIos || (isMac && isSafari)) {
       const box = $('appleHelperBox');
       box.hidden = false;
@@ -549,9 +607,48 @@
   }
 
   function setupPWA() {
+    const showUpdateReady = (worker) => {
+      if (!worker) return;
+      waitingWorker = worker;
+      $('updateBanner').classList.add('visible');
+      const statusEl = $('updateStatusText');
+      if (statusEl) {
+        statusEl.innerHTML = '<strong>Update ready!</strong> Tap <em>Reload Now</em> to apply.';
+      }
+    };
+
+    const trackInstalling = (worker) => {
+      if (!worker) return;
+      worker.addEventListener('statechange', () => {
+        if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+          showUpdateReady(swRegistration ? swRegistration.waiting || worker : worker);
+        }
+      });
+    };
+
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker
+          .register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => {
+            swRegistration = reg;
+            if (reg.waiting && navigator.serviceWorker.controller) {
+              showUpdateReady(reg.waiting);
+            }
+            if (reg.installing) {
+              trackInstalling(reg.installing);
+            }
+            reg.addEventListener('updatefound', () => {
+              trackInstalling(reg.installing);
+            });
+          })
+          .catch(() => {});
       });
     }
 

@@ -993,6 +993,30 @@ button {
   gap: 8px;
 }
 
+.update-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+}
+
+.update-box h4 {
+  margin: 0 0 2px;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.update-box p {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 480px) {
   .header-inner {
     padding: 10px 12px;
