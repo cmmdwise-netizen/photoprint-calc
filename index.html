@@ -38,7 +38,17 @@
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          <span>Install</span>
+          <span id="installBtnText">Install</span>
+        </button>
+
+        <button id="openDpiTableBtn" class="btn-pill" type="button" title="Minimum DPI &amp; Viewing Distance Guide">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <line x1="3" y1="9" x2="21" y2="9"/>
+            <line x1="3" y1="15" x2="21" y2="15"/>
+            <line x1="9" y1="3" x2="9" y2="21"/>
+          </svg>
+          <span class="dpi-btn-label">DPI Table</span>
         </button>
 
         <button id="unitToggleBtn" class="btn-pill" type="button" title="Toggle Inches / Centimeters">
@@ -52,7 +62,7 @@
           <span id="unitToggleText">in</span>
         </button>
 
-        <button id="openGuideBtn" class="btn-pill btn-icon" type="button" aria-label="Print & Install Guide" title="Print & Install Guide">
+        <button id="openGuideBtn" class="btn-pill btn-icon" type="button" aria-label="Print &amp; Install Guide" title="Print &amp; Install Guide">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
@@ -66,8 +76,8 @@
   <main class="main-container">
     <!-- Install Prompt Banner -->
     <div id="installBanner" class="install-banner" role="region" aria-label="Install App">
-      <div class="install-banner-copy">
-        <strong>Install PhotoPrint Calc</strong> on your PC or Phone for offline darkroom &amp; studio use.
+      <div id="installBannerCopy" class="install-banner-copy">
+        <strong>Install PhotoPrint Calc</strong> on your PC, Mac, or Phone for offline studio use.
       </div>
       <div class="install-banner-actions">
         <button id="bannerInstallBtn" class="btn-pill gold" type="button">Install App</button>
@@ -325,6 +335,155 @@
     <strong>Wise Impressions Photography</strong> &bull; Offline-ready PWA &bull; Local calculations only
   </footer>
 
+  <!-- DPI & Viewing Distance Table Modal -->
+  <div id="dpiTableModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dpiTableTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="dpi-modal-brand">
+          <div class="dpi-modal-kicker">WISE IMPRESSIONS PHOTOGRAPHY &bull; PRINT &amp; PIXEL STUDIO</div>
+          <h3 id="dpiTableTitle">MINIMUM DPI &amp; VIEWING DISTANCE GUIDE</h3>
+          <p class="dpi-modal-sub">Large-Format Photo Print Resolution Reference &mdash; tap a DPI badge to apply</p>
+        </div>
+        <button id="closeDpiTableBtn" class="btn-pill btn-icon" type="button" aria-label="Close DPI table">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Desktop/Tablet 5-Column Chart -->
+      <div class="dpi-table-wrap">
+        <table class="dpi-table">
+          <thead>
+            <tr>
+              <th>Print Size</th>
+              <th>Typical Viewing Distance</th>
+              <th>Ideal Gallery Sweet Spot</th>
+              <th>Practical Floor / Minimum</th>
+              <th>Recommended Use &amp; Media</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Up to 11&times;14&Prime; / 13&times;19&Prime;</strong><span class="cell-sub">(ET-8550)</span></td>
+              <td><strong>1&ndash;2 Feet</strong><span class="cell-sub">(Handheld / Close)</span></td>
+              <td><button type="button" class="dpi-apply-chip gold" data-apply-dpi="300">300&ndash;360 DPI</button></td>
+              <td><button type="button" class="dpi-apply-chip" data-apply-dpi="240">240 DPI</button></td>
+              <td>Portraits, portfolios, close desk inspection</td>
+            </tr>
+            <tr>
+              <td><strong>16&times;24&Prime; to 20&times;30&Prime;</strong><span class="cell-sub">(Medium Gallery)</span></td>
+              <td><strong>3&ndash;5 Feet</strong><span class="cell-sub">(Normal Room)</span></td>
+              <td><button type="button" class="dpi-apply-chip gold" data-apply-dpi="240">200&ndash;240 DPI</button></td>
+              <td><button type="button" class="dpi-apply-chip" data-apply-dpi="150">150&ndash;180 DPI</button></td>
+              <td>Living rooms, hallways, matte/canvas</td>
+            </tr>
+            <tr>
+              <td><strong>24&times;36&Prime;</strong><span class="cell-sub">(Standard Gallery / Statement)</span></td>
+              <td><strong>5&ndash;8 Feet</strong><span class="cell-sub">(Viewing Distance)</span></td>
+              <td><button type="button" class="dpi-apply-chip gold" data-apply-dpi="200">180&ndash;200 DPI</button></td>
+              <td><button type="button" class="dpi-apply-chip" data-apply-dpi="150">150 DPI</button></td>
+              <td>Gallery walls, landscape prints</td>
+            </tr>
+            <tr>
+              <td><strong>30&times;45&Prime; to 40&times;60&Prime;</strong><span class="cell-sub">(Large Format)</span></td>
+              <td><strong>8&ndash;10+ Feet</strong><span class="cell-sub">(Lobby / Great Room)</span></td>
+              <td><button type="button" class="dpi-apply-chip gold" data-apply-dpi="180">150&ndash;180 DPI</button></td>
+              <td><button type="button" class="dpi-apply-chip" data-apply-dpi="120">120 DPI</button></td>
+              <td>Oversized statements, textured rag &amp; canvas</td>
+            </tr>
+            <tr>
+              <td><strong>Billboard / Oversized</strong><span class="cell-sub">(40&times;60&Prime;+)</span></td>
+              <td><strong>10+ Feet</strong><span class="cell-sub">(Distant Viewing)</span></td>
+              <td><button type="button" class="dpi-apply-chip gold" data-apply-dpi="150">120&ndash;150 DPI</button></td>
+              <td><button type="button" class="dpi-apply-chip" data-apply-dpi="100">90&ndash;100 DPI</button></td>
+              <td>Murals, large exhibition displays</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Stacked Cards (390px friendly) -->
+      <div class="dpi-mobile-cards">
+        <div class="dpi-mcard">
+          <div class="dpi-mcard-head">
+            <strong>Up to 11&times;14&Prime; / 13&times;19&Prime; (ET-8550)</strong>
+            <span>1&ndash;2 ft &bull; Close</span>
+          </div>
+          <div class="dpi-mcard-chips">
+            <button type="button" class="dpi-apply-chip gold" data-apply-dpi="300">Sweet Spot: 300&ndash;360 DPI</button>
+            <button type="button" class="dpi-apply-chip" data-apply-dpi="240">Floor: 240 DPI</button>
+          </div>
+          <p>Portraits, portfolios, close desk inspection</p>
+        </div>
+
+        <div class="dpi-mcard">
+          <div class="dpi-mcard-head">
+            <strong>16&times;24&Prime; to 20&times;30&Prime; (Medium Gallery)</strong>
+            <span>3&ndash;5 ft &bull; Room</span>
+          </div>
+          <div class="dpi-mcard-chips">
+            <button type="button" class="dpi-apply-chip gold" data-apply-dpi="240">Sweet Spot: 200&ndash;240 DPI</button>
+            <button type="button" class="dpi-apply-chip" data-apply-dpi="150">Floor: 150&ndash;180 DPI</button>
+          </div>
+          <p>Living rooms, hallways, matte/canvas</p>
+        </div>
+
+        <div class="dpi-mcard">
+          <div class="dpi-mcard-head">
+            <strong>24&times;36&Prime; (Standard Gallery / Statement)</strong>
+            <span>5&ndash;8 ft &bull; Wall</span>
+          </div>
+          <div class="dpi-mcard-chips">
+            <button type="button" class="dpi-apply-chip gold" data-apply-dpi="200">Sweet Spot: 180&ndash;200 DPI</button>
+            <button type="button" class="dpi-apply-chip" data-apply-dpi="150">Floor: 150 DPI</button>
+          </div>
+          <p>Gallery walls, landscape prints</p>
+        </div>
+
+        <div class="dpi-mcard">
+          <div class="dpi-mcard-head">
+            <strong>30&times;45&Prime; to 40&times;60&Prime; (Large Format)</strong>
+            <span>8&ndash;10+ ft &bull; Lobby</span>
+          </div>
+          <div class="dpi-mcard-chips">
+            <button type="button" class="dpi-apply-chip gold" data-apply-dpi="180">Sweet Spot: 150&ndash;180 DPI</button>
+            <button type="button" class="dpi-apply-chip" data-apply-dpi="120">Floor: 120 DPI</button>
+          </div>
+          <p>Oversized statements, textured rag &amp; canvas</p>
+        </div>
+
+        <div class="dpi-mcard">
+          <div class="dpi-mcard-head">
+            <strong>Billboard / Oversized (40&times;60&Prime;+)</strong>
+            <span>10+ ft &bull; Distant</span>
+          </div>
+          <div class="dpi-mcard-chips">
+            <button type="button" class="dpi-apply-chip gold" data-apply-dpi="150">Sweet Spot: 120&ndash;150 DPI</button>
+            <button type="button" class="dpi-apply-chip" data-apply-dpi="100">Floor: 90&ndash;100 DPI</button>
+          </div>
+          <p>Murals, large exhibition displays</p>
+        </div>
+      </div>
+
+      <div class="dpi-notes-grid">
+        <div class="dpi-note-card">
+          <h4>THE 150 DPI RULE</h4>
+          <p>At 5+ feet viewing distance, 150 DPI is the standard practical floor before visible softness. Human eyes cannot resolve pixelation from this distance.</p>
+        </div>
+        <div class="dpi-note-card">
+          <h4>PAPER &amp; TEXTURE NOTE</h4>
+          <p>Textured cotton rag, matte, and canvas diffuse ink, forgiving lower DPI. Glossy, luster, and metallic show pixel edges sooner and benefit from higher DPI.</p>
+        </div>
+      </div>
+
+      <div class="dpi-modal-footer">
+        Formula: Inches &times; DPI = Pixels &bull; Wise Impressions Photography &bull; Studio Print Reference
+      </div>
+    </div>
+  </div>
+
   <!-- Print & Install Guide Modal -->
   <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
     <div class="modal-card">
@@ -338,12 +497,22 @@
         </button>
       </div>
 
+      <div id="appleHelperBox" class="apple-helper-box" hidden>
+        <h4 id="appleHelperTitle">Apple Quick Install</h4>
+        <p id="appleHelperDesc"></p>
+        <div class="apple-helper-actions">
+          <button id="appleShareBtn" class="btn-pill gold" type="button" hidden>Open Share Sheet</button>
+          <button id="copyAppUrlBtn" class="btn-pill" type="button">Copy App URL</button>
+        </div>
+      </div>
+
       <div class="guide-block">
-        <h4>Install on Windows PC, Android, or iPhone</h4>
+        <h4>Install on Windows PC, Mac, Android, or iPhone</h4>
         <ul>
-          <li><strong>Windows (Edge / Chrome):</strong> Click the <em>Install</em> button in the header (or the install icon in the address bar) to pin PhotoPrint Calc as a standalone desktop app.</li>
-          <li><strong>Android (Chrome):</strong> Tap <em>Install</em> in the banner or open browser menu &rarr; <em>Install app</em> / <em>Add to Home screen</em>.</li>
-          <li><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> button &rarr; <em>Add to Home Screen</em>. Works offline once opened.</li>
+          <li><strong>Windows &amp; Mac (Chrome / Edge):</strong> Click the <em>Install</em> button in the header (or the install icon in the address bar) for a 1-click desktop app install.</li>
+          <li><strong>Mac (Safari on macOS Sonoma+):</strong> Safari blocks websites from auto-installing, so click <strong>File &rarr; Add to Dock&hellip;</strong> in Safari&rsquo;s top menu bar (or click the toolbar <em>Share</em> icon &rarr; <em>Add to Dock</em>).</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Tap <em>Open Share Sheet</em> above (or Safari&rsquo;s <em>Share</em> icon) &rarr; <em>Add to Home Screen</em>.</li>
+          <li><strong>Android (Chrome):</strong> Tap <em>Install</em> in the header/banner or Chrome menu &rarr; <em>Install app</em>.</li>
         </ul>
       </div>
 
@@ -353,7 +522,7 @@
           <li><strong>360 DPI (Epson ET-8550 Native):</strong> Matches Epson's native driver input when printing through Qimage or Lightroom without driver resampling.</li>
           <li><strong>300 DPI (Gallery Standard):</strong> Benchmark for close-up inspection on Red River Polar Matte / Polar Gloss Metallic and Lumaprints archival papers.</li>
           <li><strong>240 DPI (Large Fine Art):</strong> Clean, crisp detail at 16&times;20 through 24&times;36 without aggressive upscaling.</li>
-          <li><strong>150–180 DPI (Wall / Viewing Distance):</strong> Ideal for statement prints viewed from 3+ feet away.</li>
+          <li><strong>150&ndash;180 DPI (Wall / Viewing Distance):</strong> Ideal for statement prints viewed from 3+ feet away.</li>
         </ul>
       </div>
     </div>

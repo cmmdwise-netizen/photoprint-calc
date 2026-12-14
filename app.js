@@ -140,7 +140,7 @@
   }
 
   function syncUnitLabels() {
-    $('unitToggleText').textContent = state.unit === 'in' ? 'Unit: in' : 'Unit: cm';
+    $('unitToggleText').textContent = state.unit === 'in' ? 'in' : 'cm';
     document.querySelectorAll('.unit-label').forEach((el) => {
       el.textContent = state.unit;
     });
@@ -442,17 +442,69 @@
       saveState();
     });
 
-    // Modal
+    // Guide & DPI Table Modals
     $('openGuideBtn').addEventListener('click', () => $('guideModal').classList.add('open'));
     $('closeGuideBtn').addEventListener('click', () => $('guideModal').classList.remove('open'));
     $('guideModal').addEventListener('click', (e) => {
       if (e.target === $('guideModal')) $('guideModal').classList.remove('open');
     });
+
+    $('openDpiTableBtn').addEventListener('click', () => $('dpiTableModal').classList.add('open'));
+    $('closeDpiTableBtn').addEventListener('click', () => $('dpiTableModal').classList.remove('open'));
+    $('dpiTableModal').addEventListener('click', (e) => {
+      if (e.target === $('dpiTableModal')) {
+        $('dpiTableModal').classList.remove('open');
+        return;
+      }
+      const chip = e.target.closest('[data-apply-dpi]');
+      if (!chip) return;
+      const dpi = parseInt(chip.dataset.applyDpi, 10);
+      if (!Number.isFinite(dpi)) return;
+      state.dpi = dpi;
+      switchTab('inchesToPixels');
+      updatePrintToPixels();
+      saveState();
+      $('dpiTableModal').classList.remove('open');
+      showToast(`Applied ${dpi} DPI`);
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') $('guideModal').classList.remove('open');
+      if (e.key === 'Escape') {
+        $('guideModal').classList.remove('open');
+        $('dpiTableModal').classList.remove('open');
+      }
+    });
+
+    const openNativeShare = async () => {
+      if (!navigator.share) return false;
+      try {
+        await navigator.share({
+          title: 'PhotoPrint Calc — Wise Impressions',
+          text: '300 DPI fine-art print & pixel calculator',
+          url: window.location.href
+        });
+        return true;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return true;
+        return false;
+      }
+    };
+
+    $('appleShareBtn').addEventListener('click', async () => {
+      const ok = await openNativeShare();
+      if (!ok) showToast('Use Safari Share button in toolbar');
+    });
+
+    $('copyAppUrlBtn').addEventListener('click', () => {
+      copyText(window.location.href, 'App URL');
     });
 
     // Install controls
+    const ua = navigator.userAgent || '';
+    const isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isMac = /macintosh|mac os x/i.test(ua) && !isIos;
+    const isSafari = /safari/i.test(ua) && !/chrome|crios|chromium|edg|edgios|fxios|firefox|opr|opera/i.test(ua);
+
     const triggerInstall = async () => {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
@@ -463,9 +515,15 @@
           showToast('Installing PhotoPrint Calc...');
         }
         deferredInstallPrompt = null;
-      } else {
-        $('guideModal').classList.add('open');
+        return;
       }
+
+      if (isIos && navigator.share) {
+        const shared = await openNativeShare();
+        if (shared) return;
+      }
+
+      $('guideModal').classList.add('open');
     };
 
     $('installBtn').addEventListener('click', triggerInstall);
@@ -475,6 +533,19 @@
       $('installBanner').classList.remove('visible');
       saveState();
     });
+
+    if (isIos || (isMac && isSafari)) {
+      const box = $('appleHelperBox');
+      box.hidden = false;
+      if (navigator.share) $('appleShareBtn').hidden = false;
+      if (isIos) {
+        $('appleHelperTitle').textContent = 'Install on iPhone / iPad';
+        $('appleHelperDesc').textContent = 'Tap "Open Share Sheet" below (or Safari\'s Share icon), then scroll and tap "Add to Home Screen".';
+      } else {
+        $('appleHelperTitle').textContent = 'Install as a Mac Desktop App (Safari)';
+        $('appleHelperDesc').textContent = 'Safari blocks automatic web app installs. In Safari\'s top menu bar click File → Add to Dock… (or click the toolbar Share icon → Add to Dock).';
+      }
+    }
   }
 
   function setupPWA() {
@@ -487,10 +558,16 @@
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
+    const ua = navigator.userAgent || '';
+    const isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isMac = /macintosh|mac os x/i.test(ua) && !isIos;
+    const isSafari = /safari/i.test(ua) && !/chrome|crios|chromium|edg|edgios|fxios|firefox|opr|opera/i.test(ua);
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       if (!isStandalone) {
+        $('installBtnText').textContent = 'Install';
         $('installBtn').hidden = false;
         if (!state.bannerDismissed) {
           $('installBanner').classList.add('visible');
@@ -505,10 +582,22 @@
       showToast('PhotoPrint Calc installed!');
     });
 
-    // On iOS Safari (no beforeinstallprompt), show Install button to open guide if not standalone
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (isIos && !isStandalone) {
+    if (!isStandalone && isIos) {
+      $('installBtnText').textContent = navigator.share ? 'Share / Add' : 'Install';
       $('installBtn').hidden = false;
+      if (!state.bannerDismissed) {
+        $('installBannerCopy').innerHTML = '<strong>Add PhotoPrint Calc</strong> to your iPhone Home Screen for offline studio use.';
+        $('bannerInstallBtn').textContent = navigator.share ? 'Open Share Sheet' : 'How to Add';
+        $('installBanner').classList.add('visible');
+      }
+    } else if (!isStandalone && isMac && isSafari) {
+      $('installBtnText').textContent = 'Add to Dock';
+      $('installBtn').hidden = false;
+      if (!state.bannerDismissed) {
+        $('installBannerCopy').innerHTML = '<strong>Add to Mac Dock:</strong> Use Safari <strong>File &rarr; Add to Dock&hellip;</strong> for a standalone desktop app.';
+        $('bannerInstallBtn').textContent = 'Show Steps';
+        $('installBanner').classList.add('visible');
+      }
     }
   }
 

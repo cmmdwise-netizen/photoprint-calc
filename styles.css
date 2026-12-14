@@ -790,6 +790,265 @@ button {
   margin-top: 4px;
 }
 
+/* DPI Table Modal & Apple Helper */
+.modal-card.modal-wide {
+  max-width: 840px;
+}
+
+.dpi-modal-brand {
+  min-width: 0;
+}
+
+.dpi-modal-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.dpi-modal-sub {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.dpi-table-wrap {
+  display: none;
+  overflow-x: auto;
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  margin-bottom: 14px;
+}
+
+.dpi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.dpi-table th {
+  padding: 11px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(197, 160, 89, 0.1);
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.dpi-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.dpi-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dpi-table td strong {
+  color: var(--text-primary);
+  display: block;
+}
+
+.cell-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.dpi-apply-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dpi-apply-chip.gold {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.dpi-apply-chip:hover {
+  border-color: var(--gold);
+  background: rgba(197, 160, 89, 0.25);
+}
+
+.dpi-mobile-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dpi-mcard {
+  background: var(--bg-input);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.dpi-mcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.dpi-mcard-head strong {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.dpi-mcard-head span {
+  font-size: 0.72rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.dpi-mcard-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.dpi-mcard p {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.dpi-notes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dpi-note-card {
+  background: var(--bg-input);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.dpi-note-card h4 {
+  margin: 0 0 5px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.dpi-note-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.dpi-modal-footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.apple-helper-box {
+  background: linear-gradient(135deg, rgba(197, 160, 89, 0.14), rgba(20, 20, 20, 0.95));
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  margin-bottom: 16px;
+}
+
+.apple-helper-box h4 {
+  margin: 0 0 5px;
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+.apple-helper-box p {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.apple-helper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .brand-title {
+    font-size: 0.88rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .btn-pill {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    gap: 4px;
+    border-radius: 8px;
+  }
+
+  .btn-icon {
+    width: 32px;
+    padding: 0;
+  }
+}
+
+@media (min-width: 680px) {
+  .dpi-table-wrap {
+    display: block;
+  }
+
+  .dpi-mobile-cards {
+    display: none;
+  }
+
+  .dpi-notes-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* Toast */
 .toast {
   position: fixed;
